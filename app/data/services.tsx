@@ -14,7 +14,7 @@ export const SERVICES: {
     id: 'cotizador',
     icon: <Printer size={32} />,
     iconColor: 'text-blue-400',
-    image: '/cotizador 3D.png',
+    image: '/tarjeta-cotizador-3d.webp',
   },
   {
     id: 'repuestos',
@@ -27,14 +27,14 @@ export const SERVICES: {
     id: 'escaneo',
     icon: <ScanLine size={32} />,
     iconColor: 'text-teal-400',
-    image: '/scanner.png',
+    image: '/tarjeta-escaneo-3d.webp',
     href: '/servicios/escaneo-3d',
   },
   {
     id: 'diseno',
     icon: <PenTool size={32} />,
     iconColor: 'text-purple-400',
-    image: '/Diseno3D.png',
+    image: '/tarjeta-diseno-3d.webp',
     href: '/servicios/diseno-3d',
   },
   {

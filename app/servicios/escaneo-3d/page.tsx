@@ -102,7 +102,7 @@ export default function EscaneoPage() {
             {/* Visual placeholder — reemplazar con imagen real */}
             <AnimateIn variant="slideRight" delay={0.15} className="relative hidden lg:flex items-center justify-center">
               <div className="w-full aspect-square max-w-md rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden">
-                <Image src="/Escaneo3DService.png" alt="Escaneo 3D" width={400} height={400} className="w-full h-full object-cover" />
+                <Image src="/servicio-escaneo-3d.webp" alt="Escaneo 3D" width={400} height={400} className="w-full h-full object-cover" />
               </div>
               <div className="absolute -bottom-4 -right-4 w-32 h-32 rounded-2xl bg-teal-500/10 blur-2xl" />
             </AnimateIn>
