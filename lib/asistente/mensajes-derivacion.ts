@@ -19,4 +19,6 @@ export const MENSAJE_FOTOS =
 export const AVISO_SOLO_TEXTO = 'Este chat recibe texto y archivos STL. Las fotos envíalas por WhatsApp.';
 
 /** R9.3: qué no incluye un estimado de modelado. */
-export const NO_INCLUYE_MODELADO = 'No incluye impresión, escaneo ni impuestos.';
+/** §16.1 y §4.4: los costos directos aprobados se suman aparte, caso a caso. */
+export const NO_INCLUYE_MODELADO =
+  'No incluye impresión, escaneo, impuestos ni costos directos (desplazamiento, insumos, procesamiento especializado o terceros), que se cotizan aparte si aplican.';

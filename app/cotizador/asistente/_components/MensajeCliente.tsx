@@ -5,7 +5,7 @@ import { tamanoArchivo } from '@/lib/formato';
 /** Burbuja del cliente, a la derecha, con sus adjuntos como fichas (vista 3). */
 export default function MensajeCliente({ mensaje }: { mensaje: MensajeChat }) {
   return (
-    <div className="flex max-w-lg flex-col items-end gap-2 self-end">
+    <div className="flex min-w-0 max-w-[min(32rem,100%)] flex-col items-end gap-2 self-end">
       {mensaje.parts.map((p, i) => {
         if (p.type === 'data-archivo') {
           return (

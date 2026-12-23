@@ -30,7 +30,6 @@ export default function LoginPage() {
                 autoComplete="email"
                 required
                 className="w-full border border-slate-200 rounded-xl px-4 py-3 text-[#16234d] text-sm outline-none focus:border-[#4dbdcc] focus:ring-2 focus:ring-[#4dbdcc]/20 transition"
-                placeholder="admin@cesgar.com"
               />
             </div>
 
@@ -45,7 +44,6 @@ export default function LoginPage() {
                 autoComplete="current-password"
                 required
                 className="w-full border border-slate-200 rounded-xl px-4 py-3 text-[#16234d] text-sm outline-none focus:border-[#4dbdcc] focus:ring-2 focus:ring-[#4dbdcc]/20 transition"
-                placeholder="••••••••"
               />
             </div>
 

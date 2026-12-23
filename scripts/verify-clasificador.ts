@@ -13,6 +13,7 @@ import {
 import { FICHA_VACIA, faltantes, mezclarFicha, type Factores, type Ficha, type FichaParcial, type Operacion } from '../lib/asistente/ficha';
 import { DEFAULT_PARAMETROS, validarParametros, type ParametrosComerciales } from '../lib/asistente/parametros-tipos';
 import { armarResumenAsesor, MAX_CARACTERES_RESUMEN } from '../lib/asistente/resumen-asesor';
+import { detalleModeladoEstimado } from '../lib/asistente/mensaje-asesor';
 import { effectiveInfill } from '../lib/quoter-rules';
 import { quoteVerifiedModel } from '../lib/quoter-verify';
 import { DEFAULT_QUOTER_PRICING } from '../lib/quoter-types';
@@ -116,6 +117,16 @@ function main() {
   check('C4 → $90.000–$180.000', precio('C4', 'C4') === '$90.000–$180.000', precio('C4', 'C4'));
   check('C5 → $180.000–$360.000, con revisión recomendada',
     (() => { const r = precioModelado(clase('C5', 'C5'), PUBLICADO, base); return r.tipo === 'estimado' && r.min === 180000 && r.max === 360000 && r.revisionRecomendada; })());
+  const reglas = (min: string, max: string) => {
+    const r = precioModelado(clase(min, max), PUBLICADO, base);
+    return r.tipo === 'estimado' ? `${r.validarEncajes ? 'encajes' : '-'}/${r.revisionRecomendada ? 'revision' : '-'}` : r.tipo;
+  };
+  check('§16.1: C4 y C3–C4 → validar encajes', reglas('C4', 'C4') === 'encajes/-' && reglas('C3', 'C4') === 'encajes/-', reglas('C3', 'C4'));
+  check('§16.1: C3 y C5 → sin validar encajes', reglas('C3', 'C3') === '-/-' && reglas('C4', 'C5') === '-/revision', reglas('C4', 'C5'));
+  check('WhatsApp: la línea de modelado lleva la regla',
+    detalleModeladoEstimado('M-TEST', 'C3–C4', 45000, 180000, { validarEncajes: true }) === 'modelado M-TEST: C3–C4, estimado $45.000 – $180.000, validar encajes'
+    && detalleModeladoEstimado('M-TEST', 'C5', 180000, 360000, { revisionRecomendada: true }).endsWith(', revisión recomendada')
+    && detalleModeladoEstimado('M-TEST', 'C2', 25000, 45000, {}).endsWith('$45.000'));
   const rev = (c: ResultadoClase, p: ParametrosComerciales, f: Ficha) => { const r = precioModelado(c, p, f); return r.tipo === 'revision' ? r.motivo : r.tipo; };
   check('C6 → revisión', rev(clase('C4', 'C6'), PUBLICADO, base) === 'c6');
   check('T12: tarifa vacía → revisión/sin-tarifa', rev(clase('C2', 'C2'), { ...PUBLICADO, MODEL_HOURLY_RATE_COP: null }, base) === 'sin-tarifa');

@@ -119,7 +119,7 @@ export type EstimadoModelado =
   | { tipo: 'no-requiere' }
   | ({ tipo: 'en-propuesta' } & ResultadoClase)
   | ({ tipo: 'revision'; motivo: MotivoRevision } & ResultadoClase)
-  | ({ tipo: 'estimado'; min: number; max: number; revisionRecomendada: boolean } & ResultadoClase);
+  | ({ tipo: 'estimado'; min: number; max: number; revisionRecomendada: boolean; validarEncajes: boolean } & ResultadoClase);
 
 const redondear100 = (n: number) => Math.round(n / 100) * 100;
 
@@ -143,7 +143,12 @@ export function precioModelado(c: ResultadoClase, p: ParametrosComerciales, f: F
   const tarifa = p.MODEL_HOURLY_RATE_COP!;
   const minimo = p.MODEL_MIN_PRICE_COP!;
   const precio = (h: number) => redondear100(Math.max(minimo, h * tarifa));
-  return { tipo: 'estimado', ...c, min: precio(c.hours_min), max: precio(c.hours_max!), revisionRecomendada: c.class_max === 'C5' };
+  // Columna «Regla» de §16.1: C4 valida encajes; C5 recomienda revisión. Los
+  // costos directos aprobados (§4.4) los suma el asesor caso a caso.
+  return {
+    tipo: 'estimado', ...c, min: precio(c.hours_min), max: precio(c.hours_max!),
+    revisionRecomendada: c.class_max === 'C5', validarEncajes: c.class_max === 'C4',
+  };
 }
 
 // ── Siguiente acción (design §4.5) ────────────────────────────────────────────────────

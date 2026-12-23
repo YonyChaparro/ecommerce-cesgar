@@ -13,8 +13,8 @@ export default function AvisoEntrega() {
       <strong className="font-extrabold">Impresión inmediata</strong>
       <span className="hidden text-white/40 md:inline" aria-hidden="true">|</span>
       <span>
-        Entregas en <strong className="font-extrabold text-tertiary-fixed-dim">1 día (Bogotá)</strong> y{' '}
-        <strong className="font-extrabold text-tertiary-fixed-dim">3 días (Nacional)</strong>.
+        Entregas en <strong className="font-extrabold text-tertiary-fixed-dim">3 días (Bogotá)</strong> y{' '}
+        <strong className="font-extrabold text-tertiary-fixed-dim">5 días (Nacional)</strong>.
       </span>
     </p>
   );

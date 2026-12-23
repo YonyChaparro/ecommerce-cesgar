@@ -70,6 +70,7 @@ export function estimarModelado(ctx: ContextoTools) {
         min: resultado.min,
         max: resultado.max,
         revisionRecomendada: resultado.revisionRecomendada,
+        validarEncajes: resultado.validarEncajes,
       };
     },
   });

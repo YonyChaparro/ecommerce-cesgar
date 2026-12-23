@@ -37,7 +37,7 @@ export default function Conversacion({ mensajes, estado, error, turnosRestantes,
 
   return (
     <>
-      <div ref={lista} aria-live="polite" className="flex flex-col gap-8 py-8">
+      <div ref={lista} aria-live="polite" className="flex min-w-0 flex-col gap-8 py-8 wrap-anywhere">
         {mensajes.map((m, i) => {
           if (m.role === 'user') return <MensajeCliente key={m.id} mensaje={m} />;
           if (!tieneContenido(m)) return null;

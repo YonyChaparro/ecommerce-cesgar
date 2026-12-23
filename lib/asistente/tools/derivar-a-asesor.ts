@@ -1,8 +1,7 @@
 import { tool } from 'ai';
 import { esquemas } from '../esquemas';
-import { descripcionSinArchivo, detalleCotizacion, detalleEstimacion, type LineaPieza } from '../mensaje-asesor';
+import { descripcionSinArchivo, detalleCotizacion, detalleEstimacion, detalleModeladoEstimado, type LineaPieza } from '../mensaje-asesor';
 import { enlaceResumen } from '../resumen-asesor';
-import { pesos } from '../../formato';
 import type { ContextoTools, CotizacionGuardada } from './contexto';
 
 const TIENE_PRECIO = /\$\s?\d|\d\s?(pesos|cop)\b/i;
@@ -13,7 +12,7 @@ function detalleModelado(cot: Extract<CotizacionGuardada, { tipo: 'modelado' }>)
   if (r.tipo === 'no-requiere') return `modelado ${cot.codigo}: no requiere`;
   const clase = r.class_min === r.class_max ? r.class_min : `${r.class_min}–${r.class_max}`;
   return r.tipo === 'estimado'
-    ? `modelado ${cot.codigo}: ${clase}, estimado ${pesos(r.min)} – ${pesos(r.max)}`
+    ? detalleModeladoEstimado(cot.codigo, clase, r.min, r.max, r)
     : `modelado ${cot.codigo}: ${clase}, sin precio`;
 }
 

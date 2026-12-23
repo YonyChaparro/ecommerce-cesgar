@@ -41,6 +41,18 @@ export function detalleEstimacion(min: number, max: number): string {
   return `estimado: ${pesos(min)} – ${pesos(max)} c/u`;
 }
 
+/**
+ * "modelado M-4K2P: C3–C4, estimado $45.000 – $180.000, validar encajes". La
+ * regla de la clase (§16.1) va al final para que el asesor la vea.
+ */
+export function detalleModeladoEstimado(
+  codigo: string, clase: string, min: number, max: number,
+  regla: { revisionRecomendada?: boolean; validarEncajes?: boolean },
+): string {
+  const nota = regla.revisionRecomendada ? ', revisión recomendada' : regla.validarEncajes ? ', validar encajes' : '';
+  return `modelado ${codigo}: ${clase}, estimado ${pesos(min)} – ${pesos(max)}${nota}`;
+}
+
 /** Una pieza estimada sin archivo: "Caja para circuito…, sin archivo". */
 export function descripcionSinArchivo(descripcion: string): string {
   const d = limpiar(descripcion);
@@ -88,7 +100,7 @@ export function lineasDesdeConversacion(mensajes: MensajeChat[]): LineaPieza[] {
         lineas.push({
           descripcion: `Diseño 3D: ${o.descripcion}`,
           detalle: o.tipo === 'estimado'
-            ? `modelado ${o.codigo}: ${clase}, estimado ${pesos(o.min)} – ${pesos(o.max)}`
+            ? detalleModeladoEstimado(o.codigo, clase, o.min, o.max, o)
             : `modelado ${o.codigo}: ${clase}, sin precio`,
         });
       }

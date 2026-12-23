@@ -77,6 +77,9 @@ export default function TarjetaModelado({ salida }: { salida: Salida }) {
           {salida.revisionRecomendada && (
             <span className="text-sm text-amber-800">Revisión técnica recomendada antes de confirmar precio y plazo.</span>
           )}
+          {salida.validarEncajes && (
+            <span className="text-sm text-amber-800">Antes de confirmar el precio se validan los encajes con la pieza o sus medidas.</span>
+          )}
         </div>
       )}
 

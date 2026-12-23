@@ -76,7 +76,7 @@ const MODELADO_BASE = {
   horasMin: 0.5, confianza: 'media' as const, operaciones: ['extrusión', 'vaciado (shell)'],
   podriaCambiar: ['¿Tienes medidas, un plano o la pieza original para tomarlas?'], noIncluye: NO_INCLUYE_MODELADO,
 };
-const MODELADO: SalidaTool<'estimar_modelado'> = { tipo: 'estimado', ...MODELADO_BASE, horasMax: 2, min: 25000, max: 90000, revisionRecomendada: false };
+const MODELADO: SalidaTool<'estimar_modelado'> = { tipo: 'estimado', ...MODELADO_BASE, horasMax: 2, min: 25000, max: 90000, revisionRecomendada: false, validarEncajes: false };
 const MODELADO_REVISION: SalidaTool<'estimar_modelado'> = { tipo: 'revision', ...MODELADO_BASE, horasMax: 2, motivo: 'no-publicado' };
 const MODELADO_PROPUESTA: SalidaTool<'estimar_modelado'> = {
   tipo: 'en-propuesta', codigo: 'M-4H8R', descripcion: MODELADO_BASE.descripcion, claseMin: 'C2', claseMax: 'C3', horasMin: 0.5, horasMax: 2, confianza: 'media',

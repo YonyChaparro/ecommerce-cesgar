@@ -360,6 +360,7 @@ export const esquemas = {
         min: z.number(),
         max: z.number(),
         revisionRecomendada: z.boolean(),
+        validarEncajes: z.boolean(),
         operaciones: z.array(z.string()),
         podriaCambiar: z.array(z.string()),
         noIncluye: z.string(),
